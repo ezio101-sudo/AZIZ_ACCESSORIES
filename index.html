@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aziz Accessories</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Arial';
+}
+
+body{
+background:#fdfdfd;
+color:#111;
+}
+
+/* HEADER */
+header{
+position:sticky;
+top:0;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(12px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+border-bottom:1px solid rgba(0,0,0,0.05);
+z-index:1000;
+}
+
+.logo{
+display:flex;
+flex-direction:column;
+line-height:1;
+}
+
+.brand{
+font-size:28px;
+letter-spacing:8px;
+font-weight:900;
+color:#111;
+}
+
+.sub{
+font-size:10px;
+letter-spacing:5px;
+color:#b08d57; /* luxury gold */
+margin-top:4px;
+}
+
+/* HERO */
+.hero{
+height:85vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:
+linear-gradient(rgba(255,255,255,0.8),rgba(255,255,255,0.8)),
+url("https://images.unsplash.com/photo-1617038220319-276d3cfab638");
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:58px;
+letter-spacing:2px;
+}
+
+.hero p{
+margin-top:15px;
+font-size:18px;
+color:#555;
+max-width:600px;
+}
+
+.hero button{
+margin-top:25px;
+padding:15px 35px;
+border:1px solid #111;
+background:transparent;
+color:#111;
+border-radius:30px;
+cursor:pointer;
+transition:.3s;
+}
+
+.hero button:hover{
+background:#111;
+color:white;
+}
+
+/* PRODUCTS */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+padding:70px 8%;
+}
+
+.card{
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+cursor:pointer;
+transition:.4s;
+border:1px solid rgba(0,0,0,0.05);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 50px rgba(0,0,0,0.12);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+transition:.4s;
+}
+
+.card:hover img{
+transform:scale(1.05);
+}
+
+.card-content{
+padding:18px;
+text-align:center;
+}
+
+.card-content h3{
+font-size:18px;
+letter-spacing:1px;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:25px;
+text-align:center;
+width:320px;
+box-shadow:0 20px 60px rgba(0,0,0,0.3);
+}
+
+.popup button{
+margin-top:10px;
+padding:12px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+width:100%;
+}
+
+.buy{
+background:#111;
+color:white;
+}
+
+/* CONTACT */
+.contact{
+text-align:center;
+padding:60px;
+background:#fff;
+border-top:1px solid rgba(0,0,0,0.05);
+}
+
+.btn{
+display:inline-block;
+margin:10px;
+padding:14px 28px;
+background:#111;
+color:white;
+text-decoration:none;
+border-radius:30px;
+transition:.3s;
+}
+
+.btn:hover{
+background:#b08d57;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:25px;
+color:#888;
+font-size:13px;
+letter-spacing:1px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+  <span class="brand">AZIZ</span>
+  <span class="sub">ACCESSORIES</span>
+</div>
+</header>
+
+
+<section class="hero">
+
+<h1>Luxury Jewelry</h1>
+
+<p>
+Elegant handcrafted necklaces, rings, and bracelets designed for timeless beauty.
+</p>
+
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+Explore Collection
+</button>
+
+</section>
+
+
+<section class="products" id="products"></section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+
+    <h2 id="pname"></h2>
+    <p id="pprice"></p>
+
+    <button class="buy" id="buyBtn">Order on WhatsApp</button>
+    <button onclick="closePopup()">Close</button>
+
+  </div>
+</div>
+
+<script>
+
+const products = [
+  {
+    name: "Golden Necklace",
+    price: "120 TND",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d"
+  },
+  {
+    name: "Luxury Ring",
+    price: "80 TND",
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e"
+  },
+  {
+    name: "Elegant Bracelet",
+    price: "100 TND",
+    image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a"
+  },
+  {
+  name: "Silver Necklace",
+  price: "110 TND",
+  image: "https://images.unsplash.com/photo-1600721391689-2564bb8055de"
+}
+];
+const container = document.getElementById("products");
+
+products.forEach(p => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <img src="${p.image}">
+    <div class="card-content">
+      <h3>${p.name}</h3>
+    </div>
+  `;
+
+  card.onclick = () => openPopup(p);
+
+  container.appendChild(card);
+});
+
+let currentProduct = {};
+
+function openPopup(product){
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("pname").innerText = product.name;
+  document.getElementById("pprice").innerText = product.price;
+
+  currentProduct = product;
+
+  document.getElementById("buyBtn").onclick = function(){
+    window.open(
+      "https://wa.me/21626937881?text=Hello, I want: " 
+      + product.name + " - " + product.price
+    );
+  };
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2 id="pname"></h2>
+<p id="pprice"></p>
+
+<button class="buy" id="buyBtn">Order on WhatsApp</button>
+<button onclick="closePopup()">Close</button>
+
+</div>
+
+</div>
+
+
+<section class="contact">
+
+<h2>Contact</h2>
+
+<a class="btn" href="https://wa.me/21626937881">WhatsApp</a>
+<a class="btn" href="https://instagram.com/its_aaziz">Instagram</a>
+
+</section>
+
+
+<footer>
+© Aziz Accessories — Luxury Jewelry Store
+</footer>
+
+
+<script>
+
+function openPopup(name, price){
+document.getElementById("popup").style.display="flex";
+document.getElementById("pname").innerText=name;
+document.getElementById("pprice").innerText=price;
+
+document.getElementById("buyBtn").onclick = function(){
+window.open("https://wa.me/21626937881?text=Hello, I want to order: " + name + " - " + price);
+};
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
